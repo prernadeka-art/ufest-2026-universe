@@ -1,0 +1,11 @@
+# OS junk
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+
+# Editor junk
+.vscode/
+.idea/
+*.swp
+*~

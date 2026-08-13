@@ -1,0 +1,1735 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNIverse &mdash; UFest 2026 | Fidelity</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{
+  --void:#05060b;
+  --void-raised:#0d1220;
+  --void-raised-2:#161d30;
+  --void-raised-3:#1e2640;
+  --green:#8FE05C;
+  --green-deep:#1F8020;
+  --green-dim:#5FBC38;
+  --starlight:#f0b94d;
+  --starlight-dim:#c79a3d;
+  --mist:#c9cbe0;
+  --mist-dim:#8e93b0;
+  --paper:#f6f1e7;
+  --hairline:rgba(201,203,232,0.12);
+  --font-display:'Fraunces Var', Cambria, Georgia, serif;
+  --font-body:'Work Sans Var', -apple-system, Segoe UI, Arial, sans-serif;
+  --scale:1;
+}
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; height:100%; overflow:hidden; background:var(--void); }
+body{ color:var(--mist); font-family:var(--font-body); font-weight:400; }
+::selection{ background:var(--green); color:var(--void); }
+
+/* ---------- fixed backdrop ---------- */
+#starfield{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+#grain{ position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.035; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
+
+/* ---------- horizontal deck ---------- */
+#deck{
+  position:relative; z-index:2;
+  display:flex; height:100vh; width:100vw;
+  overflow-x:auto; overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none; -ms-overflow-style:none;
+}
+#deck::-webkit-scrollbar{ display:none; }
+
+.slide{
+  flex:0 0 100vw; width:100vw; height:100vh;
+  overflow:hidden;
+  display:grid; place-items:center;
+  scroll-snap-align:center; scroll-snap-stop:always;
+}
+.stage{
+  width:1600px; height:900px; flex:none; position:relative;
+  transform:scale(var(--scale)); transform-origin:center center;
+  padding:88px 104px;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.stage.center{ align-items:center; text-align:center; justify-content:center; }
+
+/* reveal */
+.stage > *{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+.slide.in .stage > *{ opacity:1; transform:translateY(0); }
+.slide.in .stage > *:nth-child(2){ transition-delay:.08s; }
+.slide.in .stage > *:nth-child(3){ transition-delay:.16s; }
+.slide.in .stage > *:nth-child(4){ transition-delay:.24s; }
+.slide.in .stage > *:nth-child(5){ transition-delay:.32s; }
+.slide.in .stage > *:nth-child(6){ transition-delay:.40s; }
+@media (prefers-reduced-motion:reduce){
+  .stage > *{ transition:none; opacity:1; transform:none; }
+  #deck{ scroll-behavior:auto; }
+}
+
+/* ---------- type ---------- */
+h1,h2,h3{ font-family:var(--font-display); font-weight:600; margin:0; color:#fff; text-wrap:balance; }
+p{ margin:0 0 18px 0; }
+.kicker{ font-weight:700; font-size:14px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--green); margin:0 0 22px 0; display:flex; align-items:center; gap:12px; }
+.kicker.gold{ color:var(--starlight); }
+.kicker::before{ content:""; width:30px; height:1px; background:currentColor; opacity:.7; }
+.stage.center .kicker{ justify-content:center; }
+.stage.center .kicker::before{ display:none; }
+
+.title{ font-size:62px; line-height:1.06; margin-bottom:22px; }
+.title.sm{ font-size:48px; }
+.title.lg{ font-size:86px; }
+.lede{ font-size:22px; line-height:1.55; color:var(--mist); max-width:940px; font-weight:300; }
+.small{ font-size:16px; color:var(--mist-dim); }
+.italic{ font-family:var(--font-display); font-style:italic; font-weight:400; }
+.uni{ color:var(--green); }
+.gold{ color:var(--starlight); }
+
+.act-num{ position:absolute; top:56px; right:104px; font-family:var(--font-display); font-size:15px;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--mist-dim); opacity:.75; }
+
+/* ---------- cover ---------- */
+.mark{ width:64px; height:64px; margin:0 auto 32px auto; display:block; }
+.cover-h1{ font-size:150px; line-height:.92; letter-spacing:-.015em; }
+.tagline{ font-family:var(--font-display); font-style:italic; font-weight:400; font-size:30px;
+  color:var(--mist); margin-top:30px; }
+.sub{ margin-top:14px; color:var(--green); font-size:16px; letter-spacing:.08em; }
+
+/* ---------- verse ---------- */
+.verse{ display:flex; flex-direction:column; gap:8px; }
+.verse p{ font-family:var(--font-display); font-weight:300; margin:0; font-size:38px; line-height:1.34; color:#fff; }
+.verse p.pull{ font-weight:600; color:var(--green); margin-top:14px; }
+.verse p:nth-child(2){ margin-left:40px; }
+.verse p:nth-child(3){ margin-left:80px; }
+.verse p:nth-child(4){ margin-left:30px; }
+
+.bullets{ list-style:none; margin:22px 0; padding:0; display:flex; flex-direction:column; gap:12px; }
+.bullets li{ padding-left:28px; position:relative; font-size:24px; color:#fff; font-weight:300;
+  font-family:var(--font-display); }
+.bullets li::before{ content:""; position:absolute; left:0; top:.6em; width:9px; height:9px;
+  border-radius:50%; background:var(--green); }
+
+/* ---------- layout helpers ---------- */
+.split{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+.split.wide-left{ grid-template-columns:1.25fr 1fr; }
+.split.wide-right{ grid-template-columns:1fr 1.25fr; }
+.row{ display:flex; gap:20px; }
+.grow{ flex:1; }
+
+/* ---------- cards ---------- */
+.card-grid{ display:grid; gap:20px; }
+.cols-2{ grid-template-columns:repeat(2,1fr); }
+.cols-3{ grid-template-columns:repeat(3,1fr); }
+.cols-4{ grid-template-columns:repeat(4,1fr); }
+.card{ background:var(--void-raised); border-radius:20px; padding:26px 24px; }
+.card h4{ font-family:var(--font-body); font-weight:700; color:#fff; font-size:19px; margin:14px 0 8px 0; }
+.card p{ font-size:16px; color:var(--mist-dim); line-height:1.5; margin:0; }
+.card .tag{ font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--green); }
+.card-media{ width:100%; height:190px; object-fit:cover; border-radius:14px; display:block;
+  background:var(--void-raised-2); }
+
+/* ---------- principles ---------- */
+.principle{ display:flex; gap:20px; padding:20px 0; border-top:1px solid var(--hairline); }
+.principle:first-child{ border-top:none; }
+.principle h4{ font-family:var(--font-body); font-weight:700; color:#fff; font-size:19px; margin:0 0 6px 0; }
+.principle p{ font-size:16px; color:var(--mist-dim); margin:0; line-height:1.5; }
+
+/* ---------- glyphs ---------- */
+.glyph{ width:40px; height:40px; position:relative; flex:none; }
+.glyph::before,.glyph::after{ content:""; position:absolute; }
+.g-star{ background:var(--starlight);
+  clip-path:polygon(50% 0%,63% 38%,100% 38%,70% 60%,82% 100%,50% 76%,18% 100%,30% 60%,0% 38%,37% 38%); }
+.g-ring{ border-radius:50%; border:3px solid var(--green); }
+.g-orbit{ border-radius:50%; border:2.5px solid var(--green-dim); transform:rotate(-22deg); }
+.g-orbit::before{ width:10px; height:10px; border-radius:50%; background:var(--green); top:-5px; left:50%;
+  transform:translateX(-50%); }
+.g-sphere{ border-radius:50%;
+  background:radial-gradient(circle at 32% 28%, #fff6df, var(--starlight) 40%, var(--starlight-dim) 100%); }
+
+/* ---------- palette panel ---------- */
+.kv-panel{ background:var(--void-raised); border-radius:26px; padding:44px 40px; }
+.kv-lockup{ font-family:var(--font-display); font-weight:600; font-size:60px; text-align:center;
+  margin:18px 0 30px 0; color:#fff; }
+.swatches{ display:flex; gap:18px; justify-content:center; }
+.swatch-wrap{ display:flex; flex-direction:column; align-items:center; gap:10px; }
+.swatch{ width:52px; height:52px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18); }
+.swatch-wrap span{ font-size:11px; color:var(--mist-dim); letter-spacing:.08em; text-transform:uppercase; }
+.type-row{ display:flex; align-items:baseline; gap:24px; padding:20px 0; border-top:1px solid var(--hairline); }
+.type-row .sample{ font-size:42px; color:#fff; }
+.type-row .meta{ color:var(--mist-dim); font-size:15px; }
+
+/* ---------- chain ---------- */
+.chain{ display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:34px 0; position:relative; }
+.chain-node{ background:var(--void-raised); border-radius:999px; padding:14px 26px;
+  font-family:var(--font-display); font-weight:600; color:#fff; font-size:21px; white-space:nowrap; }
+.chain-node.on{ background:var(--green); color:var(--void); }
+.chain-arrow{ color:var(--mist-dim); font-size:20px; }
+
+/* ---------- day comms ---------- */
+.day-badge{ font-family:var(--font-display); font-weight:600; font-size:26px; color:var(--void);
+  width:58px; height:58px; border-radius:50%; background:var(--green);
+  display:flex; align-items:center; justify-content:center; flex:none;
+  box-shadow:0 0 0 9px rgba(143,224,92,0.12); }
+.day-head{ display:flex; align-items:center; gap:24px; margin-bottom:8px; }
+.comms{ display:grid; grid-template-columns:1fr 1.15fr; gap:28px; align-items:start; margin-top:12px; }
+.leader-note{ background:var(--void-raised); border-radius:20px; padding:28px 30px; }
+.m-label{ font-weight:700; font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--mist-dim); margin-bottom:14px; display:block; }
+.leader-note p{ color:var(--mist); font-size:17px; line-height:1.6; margin:0; }
+.mailer{ background:linear-gradient(180deg, var(--void-raised-2), var(--void-raised));
+  border-left:4px solid var(--green); border-radius:6px 20px 20px 6px; padding:30px 34px; }
+.mailer .m-label{ color:var(--green); }
+.mailer p{ font-family:var(--font-display); font-style:italic; font-weight:300; color:#fff;
+  font-size:20px; line-height:1.6; margin:0 0 2px 0; }
+.mailer p.gap{ margin-top:16px; }
+.mailer .sig{ margin-top:18px; color:var(--green); font-family:var(--font-body); font-style:normal;
+  font-weight:700; font-size:13px; letter-spacing:.1em; text-transform:uppercase; }
+
+/* ---------- chips / banner ---------- */
+.chips{ display:flex; gap:14px; flex-wrap:wrap; margin-top:28px; }
+.chip{ background:var(--void-raised); border-radius:999px; padding:12px 22px; font-size:16px; color:var(--mist); }
+.chip b{ color:var(--green); font-weight:700; }
+.banner{ display:inline-flex; align-items:center; gap:12px; background:var(--void-raised);
+  border-radius:999px; padding:13px 26px; font-size:16px; color:var(--mist-dim); margin-top:24px; }
+.banner b{ color:var(--green); }
+.stage.center .banner{ margin-left:auto; margin-right:auto; }
+
+/* ---------- phones / browser frame ---------- */
+.phones{ display:flex; gap:34px; justify-content:center; align-items:flex-end; }
+.phone{ width:216px; border-radius:30px; overflow:hidden; border:6px solid #11141c; background:#000;
+  box-shadow:0 34px 68px rgba(0,0,0,.6); flex:none; }
+.phone img{ width:100%; display:block; }
+.phone-cap{ text-align:center; font-size:14px; color:var(--mist-dim); margin-top:14px; }
+.browser-frame{ border-radius:16px; overflow:hidden; box-shadow:0 30px 62px rgba(0,0,0,.6);
+  border:1px solid var(--hairline); }
+.browser-frame .bar{ background:var(--void-raised); padding:11px 16px; display:flex; gap:7px; }
+.browser-frame .bar span{ width:11px; height:11px; border-radius:50%; background:var(--hairline); }
+.browser-frame img{ width:100%; display:block; }
+
+/* ---------- gallery ---------- */
+.gallery{ display:grid; gap:14px; }
+.gal-item{ position:relative; border-radius:16px; overflow:hidden; background:var(--void-raised-2); }
+.gal-item img{ width:100%; height:100%; object-fit:cover; display:block; }
+.gal-item .cap{ position:absolute; left:0; right:0; bottom:0; padding:14px 16px 12px;
+  background:linear-gradient(0deg, rgba(0,0,0,.78), transparent); font-size:13px; color:#fff; font-weight:700; }
+
+/* ---------- city cards ---------- */
+.city-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.city-card{ background:var(--void-raised); border-radius:26px; padding:38px 34px; display:flex; flex-direction:column; }
+.city-card .step{ font-weight:700; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--green); }
+.city-card h3{ font-size:42px; margin:12px 0 16px 0; }
+.city-card p{ font-size:16px; color:var(--mist-dim); line-height:1.55; }
+.city-card .pass{ margin-top:auto; padding-top:22px; border-top:1px solid var(--hairline);
+  font-family:var(--font-display); font-style:italic; color:var(--starlight); font-size:18px; }
+
+/* ---------- journey map ---------- */
+.jrow{ position:relative; padding:0 40px; margin-top:44px; }
+.jline{ position:absolute; left:40px; right:40px; top:13px; height:2px; background:var(--hairline); }
+.jnodes{ position:relative; display:flex; justify-content:space-between; }
+.jnode{ display:flex; flex-direction:column; align-items:center; gap:14px; }
+.jdot{ width:28px; height:28px; border-radius:50%; background:var(--green);
+  box-shadow:0 0 0 7px rgba(143,224,92,0.14); }
+.jnode span{ font-size:15px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--mist); }
+
+/* ---------- timeline ---------- */
+.timeline{ position:relative; margin-top:8px; }
+.t-row{ display:grid; grid-template-columns:96px 1fr; gap:24px; padding:11px 0; }
+.t-time{ font-family:var(--font-display); font-weight:600; color:var(--green); font-size:18px; text-align:right; }
+.t-body{ position:relative; padding-left:30px; }
+.t-body::before{ content:""; position:absolute; left:0; top:5px; width:14px; height:14px; border-radius:50%;
+  background:var(--void); border:3px solid var(--green); }
+.t-body::after{ content:""; position:absolute; left:6px; top:24px; bottom:-16px; width:2px; background:var(--hairline); }
+.t-row:last-child .t-body::after{ display:none; }
+.t-body h4{ color:#fff; font-family:var(--font-body); font-weight:700; font-size:18px; margin:0; }
+.t-body p{ margin:2px 0 0 0; font-size:15px; color:var(--mist-dim); }
+.t-row.peak .t-body::before{ background:var(--green); }
+
+/* ---------- talent ---------- */
+.talent-grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:16px; }
+.talent{ position:relative; border-radius:18px; overflow:hidden; aspect-ratio:3/4; background:var(--void-raised-2); }
+.talent img{ width:100%; height:100%; object-fit:cover; display:block; }
+.talent .cap{ position:absolute; left:0; right:0; bottom:0; padding:14px 12px 12px;
+  background:linear-gradient(0deg, rgba(0,0,0,.85), transparent); font-size:14px; color:#fff; font-weight:700; }
+.talent .role{ display:block; font-weight:400; color:var(--green); font-size:11px; letter-spacing:.1em;
+  text-transform:uppercase; margin-bottom:3px; }
+
+/* ---------- feature rows ---------- */
+.feature{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+.feature img{ width:100%; height:520px; object-fit:cover; border-radius:24px;
+  box-shadow:0 30px 62px rgba(0,0,0,.5); }
+.fk{ font-family:var(--font-display); font-style:italic; color:var(--green); font-size:23px;
+  display:block; margin-bottom:18px; }
+
+.ref-note{ font-size:13px; color:var(--mist-dim); margin-top:14px; }
+
+/* ---------- manifesto ---------- */
+.manifesto .line{ font-family:var(--font-display); font-weight:300; font-size:36px; color:#fff;
+  margin:10px 0; opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease; }
+.manifesto .line.lit{ opacity:1; transform:translateY(0); }
+.manifesto .pull{ color:var(--green); font-weight:600; font-size:46px; margin:24px 0; }
+@media (prefers-reduced-motion:reduce){ .manifesto .line{ transition:none; opacity:1; transform:none; } }
+
+/* ---------- chrome: nav ---------- */
+.navbtn{ position:fixed; top:50%; transform:translateY(-50%); z-index:20;
+  width:52px; height:52px; border-radius:50%; border:1px solid var(--hairline);
+  background:rgba(13,18,32,.72); backdrop-filter:blur(8px); cursor:pointer;
+  display:grid; place-items:center; transition:background .25s ease, border-color .25s ease, opacity .25s ease; }
+.navbtn:hover{ background:var(--void-raised-2); border-color:var(--green); }
+.navbtn:disabled{ opacity:.25; cursor:default; }
+.navbtn i{ width:11px; height:11px; border-top:2px solid var(--mist); border-right:2px solid var(--mist); display:block; }
+#prev{ left:26px; } #prev i{ transform:rotate(-135deg); margin-left:4px; }
+#next{ right:26px; } #next i{ transform:rotate(45deg); margin-right:4px; }
+
+#rail{ position:fixed; left:50%; transform:translateX(-50%); bottom:26px; z-index:20;
+  display:flex; align-items:center; gap:16px; padding:10px 20px; border-radius:999px;
+  background:rgba(13,18,32,.72); backdrop-filter:blur(8px); border:1px solid var(--hairline); }
+#dots{ display:flex; gap:7px; align-items:center; }
+.dot{ width:7px; height:7px; border-radius:50%; background:var(--hairline); cursor:pointer;
+  transition:background .25s ease, transform .25s ease; }
+.dot:hover{ background:var(--mist-dim); }
+.dot.active{ background:var(--green); transform:scale(1.6); }
+#counter{ font-size:12px; letter-spacing:.1em; color:var(--mist-dim); font-variant-numeric:tabular-nums;
+  min-width:56px; text-align:right; }
+#counter b{ color:var(--green); font-weight:700; }
+
+#hint{ position:fixed; right:96px; bottom:32px; z-index:20; font-size:12px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--mist-dim); display:flex; align-items:center; gap:10px;
+  transition:opacity .4s ease; }
+#hint .arr{ width:8px; height:8px; border-top:1.5px solid var(--mist-dim); border-right:1.5px solid var(--mist-dim);
+  transform:rotate(45deg); animation:nudge 1.8s ease-in-out infinite; }
+@keyframes nudge{ 0%,100%{ transform:rotate(45deg) translateX(0); } 50%{ transform:rotate(45deg) translateX(4px); } }
+@media (prefers-reduced-motion:reduce){ #hint .arr{ animation:none; } }
+
+/* ==================================================================
+   MOTION LAYER
+   Rules: animate transform/opacity only (never layout properties),
+   and never write to .stage's transform -- it carries scale(var(--scale)).
+   ================================================================== */
+
+/* only the live slide animates */
+.slide:not(.live) .anim{ animation-play-state:paused !important; }
+
+/* ---------- shared interactive affordance ---------- */
+.hit{ cursor:pointer; position:relative; border:none; font:inherit; color:inherit;
+  text-align:left; background:var(--void-raised);
+  transition:transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease, background .3s ease; }
+.hit:hover{ transform:translateY(-6px); background:var(--void-raised-2);
+  box-shadow:0 18px 40px rgba(0,0,0,.45), 0 0 0 1px rgba(143,224,92,.45); }
+.hit:active{ transform:translateY(-2px); }
+.hit:focus-visible{ outline:3px solid var(--green); outline-offset:4px; }
+/* small pip marking something as clickable */
+.hit::after{ content:""; position:absolute; top:14px; right:14px; width:7px; height:7px;
+  border-radius:50%; background:var(--green); opacity:.45; transition:opacity .3s ease, transform .3s ease; }
+.hit:hover::after{ opacity:1; transform:scale(1.5); }
+
+/* ---------- A. cover wordmark assembly ---------- */
+.cover-h1 .ltr{ display:inline-block; will-change:transform, opacity;
+  transform:translate(var(--dx,0), var(--dy,0)) rotate(var(--rot,0deg)) scale(var(--sc,.6));
+  opacity:0; transition:transform 1.15s cubic-bezier(.16,1,.3,1), opacity .8s ease; }
+.slide.live .cover-h1 .ltr{ transform:none; opacity:1; transition-delay:var(--d,0s); }
+/* U, N and I ignite last */
+.cover-h1 .ltr.key{ color:#fff; transition:transform 1.15s cubic-bezier(.16,1,.3,1), opacity .8s ease,
+  color .5s ease, text-shadow .5s ease; }
+.slide.live .cover-h1 .ltr.key{ color:var(--green);
+  text-shadow:0 0 26px rgba(143,224,92,.75), 0 0 60px rgba(143,224,92,.35);
+  transition-delay:var(--d,0s), var(--d,0s), 1.25s, 1.25s; }
+/* converging particles */
+/* Decorative full-bleed overlay: it must NOT join the .stage > * reveal stagger.
+   That generic rule offsets children by translateY(16px), which on a full-height
+   absolute layer pushes its box to 916px and overflows the 900px stage.
+   Specificity here (0,2,0)/(0,4,0) beats both .stage > * and .slide.in .stage > *. */
+.stage > .spark-field,
+.slide.in .stage > .spark-field{
+  transform:none; opacity:1; transition:none;
+  position:absolute; inset:0; pointer-events:none; z-index:-1; overflow:hidden; }
+/* no transform in the resting state: the fly-in offset lives in the keyframe only,
+   so an idle spark never expands the stage's scrollable overflow area */
+.spark{ position:absolute; width:4px; height:4px; border-radius:50%; background:var(--starlight);
+  opacity:0; }
+.slide.live .spark{ animation:sparkIn 1.5s cubic-bezier(.16,1,.3,1) forwards; animation-delay:var(--sd,0s); }
+@keyframes sparkIn{
+  0%{ opacity:0; transform:translate(var(--sx), var(--sy)) scale(1.6); }
+  35%{ opacity:.95; }
+  100%{ opacity:0; transform:translate(0,0) scale(.2); }
+}
+
+/* ---------- B. story chain draws itself ---------- */
+.chain-link{ width:34px; height:2px; background:linear-gradient(90deg, var(--green-dim), var(--green));
+  transform:scaleX(0); transform-origin:left center; opacity:.85;
+  transition:transform .42s cubic-bezier(.65,0,.35,1); }
+.slide.live .chain-link{ transform:scaleX(1); transition-delay:var(--d,0s); }
+.chain-node{ opacity:.32; transform:translateY(6px) scale(.96);
+  transition:opacity .45s ease, transform .45s cubic-bezier(.22,1,.36,1),
+             background .3s ease, box-shadow .3s ease; }
+.slide.live .chain-node{ opacity:1; transform:none; transition-delay:var(--d,0s); }
+.slide.live .chain-node.on{ box-shadow:0 0 24px rgba(143,224,92,.5); }
+button.chain-node{ border:none; font-family:var(--font-display); cursor:pointer; }
+button.chain-node:hover{ background:var(--green); color:var(--void); transform:translateY(-4px); }
+button.chain-node:focus-visible{ outline:3px solid var(--green); outline-offset:4px; }
+.chain-node .goto{ display:block; font-family:var(--font-body); font-weight:700; font-size:10px;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--green); opacity:0;
+  transition:opacity .25s ease; margin-top:2px; }
+button.chain-node:hover .goto, button.chain-node:focus-visible .goto{ opacity:1; color:var(--void); }
+/* light pulse riding the chain */
+.chain-pulse{ position:absolute; left:0; top:50%; width:14px; height:14px; margin-top:-7px;
+  border-radius:50%; background:var(--green); opacity:0; pointer-events:none;
+  box-shadow:0 0 18px 6px rgba(143,224,92,.65); }
+.slide.live .chain-pulse{ animation:chainPulse 2.6s ease-in-out 1.5s forwards; }
+@keyframes chainPulse{
+  0%{ opacity:0; transform:translateX(0); }
+  8%{ opacity:1; }
+  92%{ opacity:1; }
+  100%{ opacity:0; transform:translateX(var(--travel,1080px)); }
+}
+
+/* ---------- C. roadshow light hand-off ---------- */
+.jline{ transform:scaleX(0); transform-origin:left center; transition:transform 1.1s cubic-bezier(.65,0,.35,1); }
+.slide.live .jline{ transform:scaleX(1); }
+.jdot{ transform:scale(.3); opacity:.3; transition:transform .5s cubic-bezier(.34,1.56,.64,1), opacity .5s ease; }
+.slide.live .jdot{ transform:scale(1); opacity:1; transition-delay:var(--d,0s); }
+.orb{ position:absolute; left:40px; top:0; width:26px; height:26px; margin:-6px 0 0 -13px;
+  border-radius:50%; background:radial-gradient(circle at 35% 32%, #fff, var(--green) 55%, var(--green-dim));
+  box-shadow:0 0 30px 10px rgba(143,224,92,.55); opacity:0; pointer-events:none; z-index:3; }
+.orb::before{ content:""; position:absolute; right:100%; top:50%; width:70px; height:3px; margin-top:-1.5px;
+  background:linear-gradient(270deg, rgba(143,224,92,.85), transparent); border-radius:2px; }
+.slide.live .orb, .orb.fire{ animation:orbTravel 4.6s cubic-bezier(.5,0,.5,1) .6s forwards; }
+@keyframes orbTravel{
+  0%{ opacity:0; transform:translateX(0) scale(.5); }
+  6%{ opacity:1; transform:translateX(0) scale(1); }
+  28%{ transform:translateX(0) scale(1); }
+  46%{ transform:translateX(var(--leg1,640px)) scale(1); }
+  62%{ transform:translateX(var(--leg1,640px)) scale(1); }
+  86%{ transform:translateX(var(--leg2,1280px)) scale(1); }
+  96%{ opacity:1; transform:translateX(var(--leg2,1280px)) scale(1.35); }
+  100%{ opacity:0; transform:translateX(var(--leg2,1280px)) scale(.6); }
+}
+.city-card{ opacity:0; transform:translateY(26px);
+  transition:opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1), box-shadow .3s ease; }
+.slide.live .city-card{ opacity:1; transform:none; transition-delay:var(--d,0s); }
+.city-card.lit{ box-shadow:0 0 0 1px var(--green), 0 22px 48px rgba(0,0,0,.5); }
+.city-card.lit h3{ color:var(--green); }
+
+/* ---------- D. dedicate a star flight ---------- */
+.starflight{ position:absolute; left:0; top:0; width:30px; height:30px; opacity:0; z-index:5;
+  pointer-events:none; background:var(--starlight);
+  clip-path:polygon(50% 0%,63% 38%,100% 38%,70% 60%,82% 100%,50% 76%,18% 100%,30% 60%,0% 38%,37% 38%);
+  filter:drop-shadow(0 0 12px rgba(240,185,77,.9)); }
+.slide.live .starflight, .starflight.fire{ animation:starArc 2.5s cubic-bezier(.4,0,.5,1) .9s forwards; }
+@keyframes starArc{
+  0%{ opacity:0; transform:translate(var(--x0,240px), var(--y0,300px)) scale(.3) rotate(0deg); }
+  12%{ opacity:1; transform:translate(var(--x0,240px), calc(var(--y0,300px) - 40px)) scale(1) rotate(40deg); }
+  55%{ transform:translate(var(--xm,700px), var(--ym,120px)) scale(1.25) rotate(190deg); }
+  100%{ opacity:0; transform:translate(var(--x1,1140px), var(--y1,430px)) scale(.45) rotate(360deg); }
+}
+.ripple{ position:absolute; width:40px; height:40px; border-radius:50%; opacity:0; z-index:4;
+  border:2px solid var(--green); pointer-events:none;
+  left:var(--x1,1140px); top:var(--y1,430px); margin:-6px 0 0 -6px; }
+.slide.live .ripple, .ripple.fire{ animation:rippleOut 1.5s ease-out 3.2s forwards; }
+@keyframes rippleOut{
+  0%{ opacity:.9; transform:scale(.2); }
+  100%{ opacity:0; transform:scale(4.5); }
+}
+.sky-bloom{ transition:filter .9s ease; }
+.slide.live .sky-bloom{ filter:brightness(1.35) saturate(1.15); transition-delay:3.2s; }
+.phone-fire{ cursor:pointer; }
+
+/* ---------- hub blocks ---------- */
+.hub-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:12px; }
+.hub-block{ border-radius:22px; padding:30px 28px; min-height:184px;
+  display:flex; flex-direction:column; justify-content:space-between;
+  opacity:0; transform:translateY(28px); }
+.slide.live .hub-block{ opacity:1; transform:none;
+  transition:opacity .55s ease var(--d,0s), transform .55s cubic-bezier(.22,1,.36,1) var(--d,0s); }
+.slide.live .hub-block:hover{ transform:translateY(-6px); }
+.hub-block .n{ font-family:var(--font-display); font-size:15px; color:var(--green); letter-spacing:.14em; }
+.hub-block h4{ font-family:var(--font-display); font-weight:600; color:#fff; font-size:29px;
+  margin:14px 0 8px 0; line-height:1.12; }
+.hub-block p{ font-size:15px; color:var(--mist-dim); margin:0; line-height:1.45; }
+.hub-block .arrow{ margin-top:16px; color:var(--green); font-size:19px; opacity:.55;
+  transition:transform .3s ease, opacity .3s ease; }
+.hub-block:hover .arrow{ transform:translateX(7px); opacity:1; }
+
+/* ---------- reduced motion: collapse everything to final state ---------- */
+@media (prefers-reduced-motion:reduce){
+  .cover-h1 .ltr,
+  .slide.live .cover-h1 .ltr{ transform:none; opacity:1; transition:none; }
+  .cover-h1 .ltr.key{ color:var(--green); }
+  .spark, .chain-pulse, .orb, .starflight, .ripple{ display:none; }
+  .chain-link, .slide.live .chain-link,
+  .jline, .slide.live .jline{ transform:scaleX(1); transition:none; }
+  .chain-node, .slide.live .chain-node,
+  .jdot, .slide.live .jdot,
+  .city-card, .slide.live .city-card,
+  .hub-block, .slide.live .hub-block{ opacity:1; transform:none; transition:none; }
+  .sky-bloom, .slide.live .sky-bloom{ filter:none; transition:none; }
+  .hit:hover{ transform:none; }
+}
+
+/* ---------- print / PDF export ---------- */
+@media print{
+  .cover-h1 .ltr{ transform:none !important; opacity:1 !important; }
+  .chain-link, .jline{ transform:scaleX(1) !important; }
+  .chain-node, .jdot, .city-card, .hub-block{ opacity:1 !important; transform:none !important; }
+  .spark, .chain-pulse, .orb, .starflight, .ripple{ display:none !important; }
+  .hit::after{ display:none; }
+  @page{ size:1600px 900px landscape; margin:0; }
+  html,body{ overflow:visible; height:auto; }
+  #deck{ display:block; height:auto; overflow:visible; }
+  .slide{ width:1600px; height:900px; page-break-after:always; break-after:page; }
+  .stage{ transform:none; }
+  .stage > *{ opacity:1; transform:none; }
+  .manifesto .line{ opacity:1; transform:none; }
+  .navbtn,#rail,#hint,#grain{ display:none; }
+}
+</style>
+
+<canvas id="starfield"></canvas>
+<div id="grain"></div>
+
+<div id="deck">
+
+<!-- ========== 1. COVER ========== -->
+<section class="slide" id="s-cover" data-label="Cover">
+  <div class="stage center">
+    <svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="24" cy="24" r="22" stroke="#8FE05C" stroke-width="1.4" opacity=".5"/>
+      <circle cx="24" cy="10" r="2.6" fill="#F0B94D"/>
+      <circle cx="36" cy="24" r="1.7" fill="#8FE05C"/>
+      <circle cx="24" cy="38" r="1.7" fill="#8FE05C"/>
+      <circle cx="12" cy="24" r="1.7" fill="#8FE05C"/>
+      <circle cx="24" cy="24" r="3.2" fill="#fff"/>
+    </svg>
+    <p class="kicker">Fidelity &nbsp;&middot;&nbsp; UFest 2026</p>
+    <div class="spark-field" id="sparkField" aria-hidden="true"></div>
+    <h1 class="cover-h1" id="coverWord" data-word="UNIverse">UNIverse</h1>
+    <p class="tagline">It takes U and I to make the UNIverse.</p>
+    <p class="sub">Celebrating U, together.</p>
+  </div>
+</section>
+
+<!-- ========== 2. CELEBRATING U ========== -->
+<section class="slide" id="s-celebrating-u" data-label="Celebrating U">
+  <div class="stage">
+    <p class="act-num">Act I &mdash; The Idea</p>
+    <p class="kicker">UFest &nbsp;&middot;&nbsp; Celebrating U</p>
+    <h2 class="title">The heart of UFest has always been<br>one simple thought.</h2>
+    <p class="italic uni" style="font-size:64px; margin:14px 0 30px 0;">Celebrating U.</p>
+    <p class="lede">A celebration of the people &mdash; with <span class="gold" style="font-weight:600;">gratitude</span>.</p>
+  </div>
+</section>
+
+<!-- ========== 3. THE STORY GROWS ========== -->
+<section class="slide" id="s-story-grows" data-label="The Story Grows">
+  <div class="stage">
+    <p class="act-num">Act I &mdash; The Idea</p>
+    <p class="kicker">UFest 2026</p>
+    <h2 class="title">The story grows.</h2>
+    <p class="lede">This year, we take Celebrating U one step further. Because while every story begins with U, what truly makes us is what happens when U meets I &mdash; when people connect.</p>
+    <ul class="bullets">
+      <li>Interests come together</li>
+      <li>Gratitude is shared</li>
+      <li>Individual stories become part of something collective</li>
+    </ul>
+    <p class="italic" style="font-size:34px; color:#fff; margin-top:10px;">
+      From <span class="uni">Celebrating U</span>, to celebrating what makes <span class="uni">US</span>.
+    </p>
+    <p class="small">And that is where our story for UFest 2026 begins&hellip;</p>
+  </div>
+</section>
+
+<!-- ========== 4. FILM ========== -->
+<section class="slide" id="s-film" data-label="Play Film">
+  <div class="stage center">
+    <svg width="92" height="92" viewBox="0 0 64 64" fill="none" style="margin-bottom:28px;">
+      <circle cx="32" cy="32" r="31" stroke="#8FE05C" stroke-width="1.2" opacity=".55"/>
+      <path d="M26 22L44 32L26 42V22Z" fill="#8FE05C"/>
+    </svg>
+    <p class="kicker">Film</p>
+    <h2 class="title">[ Play Film ]</h2>
+    <p class="lede" style="margin:0 auto;">The UFest 2026 launch film goes here &mdash; the spark that opens the UNIverse story.</p>
+  </div>
+</section>
+
+<!-- ========== 5. THE THOUGHT ========== -->
+<section class="slide" id="s-the-thought" data-label="The Thought">
+  <div class="stage">
+    <p class="act-num">Act I &mdash; The Idea</p>
+    <p class="kicker gold">The Thought</p>
+    <div class="verse">
+      <p>It begins with a spark.</p>
+      <p>A spark finds its light and becomes a star.</p>
+      <p>Stars find each other, forming connections.</p>
+      <p>Connections build constellations, constellations find their place<br>within a galaxy, and together, they become part of one shared UNIverse.</p>
+      <p class="pull">A journey from the individual to the collective, from U + I to US.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 6. PRESENTING ========== -->
+<section class="slide" id="s-presenting" data-label="Presenting">
+  <div class="stage center">
+    <p class="kicker">Fidelity &nbsp;&middot;&nbsp; UFest 2026</p>
+    <h2 class="title lg">Presenting to you</h2>
+    <p class="tagline" style="font-size:52px;"><span class="uni">UNI</span>verse.</p>
+  </div>
+</section>
+
+<!-- ========== 6b. THE JOURNEY (HUB) ========== -->
+<section class="slide" id="s-journey" data-label="The Journey">
+  <div class="stage">
+    <p class="act-num">Jump to any chapter</p>
+    <p class="kicker">The Journey</p>
+    <h2 class="title sm">Six chapters, one shared UNIverse.</h2>
+    <p class="lede" style="font-size:18px; margin-bottom:6px;">Click any chapter to go straight there &mdash; or keep moving right to travel the whole story in order.</p>
+    <div class="hub-grid">
+      <button class="hub-block hit" data-goto="s-celebrating-u">
+        <div><span class="n">01</span><h4>The Idea</h4><p>From Celebrating U to celebrating what makes US.</p></div>
+        <span class="arrow">&rarr;</span>
+      </button>
+      <button class="hub-block hit" data-goto="s-building">
+        <div><span class="n">02</span><h4>Building the UNIverse</h4><p>Five days of gratitude, from one thank-you to a constellation.</p></div>
+        <span class="arrow">&rarr;</span>
+      </button>
+      <button class="hub-block hit" data-goto="s-on-the-move">
+        <div><span class="n">03</span><h4>On the Move</h4><p>Chennai to EGL to Manyata &mdash; passing the celebration forward.</p></div>
+        <span class="arrow">&rarr;</span>
+      </button>
+      <button class="hub-block hit" data-goto="s-decor">
+        <div><span class="n">04</span><h4>See the UNIverse</h4><p>Decor, installations and photo experiences across campus.</p></div>
+        <span class="arrow">&rarr;</span>
+      </button>
+      <button class="hub-block hit" data-goto="s-glitter">
+        <div><span class="n">05</span><h4>Explore the UNIverse</h4><p>Carnival, craft and play &mdash; made by everyone, together.</p></div>
+        <span class="arrow">&rarr;</span>
+      </button>
+      <button class="hub-block hit" data-goto="s-live">
+        <div><span class="n">06</span><h4>The UNIverse Live</h4><p>Leadership, gratitude and the sound of U &amp; I.</p></div>
+        <span class="arrow">&rarr;</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 7. LOOK AND FEEL ========== -->
+<section class="slide" id="s-look-feel" data-label="Look &amp; Feel">
+  <div class="stage">
+    <p class="act-num">Act I &mdash; The Idea</p>
+    <p class="kicker">Look &amp; Feel</p>
+    <h2 class="title sm">Reading UNIverse, not Youniverse.</h2>
+    <div class="split wide-left">
+      <div>
+        <div class="principle">
+          <div class="glyph g-star"></div>
+          <div><h4>U &middot; N &middot; I lead the wordmark</h4><p>Bold and unmistakable, so the name always reads UNIverse &mdash; never a pun on &ldquo;you.&rdquo;</p></div>
+        </div>
+        <div class="principle">
+          <div class="glyph g-sphere"></div>
+          <div><h4>Deep-space navy grounds it</h4><p>A near-black night sky is the dominant surface across every touchpoint; glowing green and warm starlight carry the energy and calls to action.</p></div>
+        </div>
+        <div class="principle">
+          <div class="glyph g-orbit"></div>
+          <div><h4>Constellation as signature device</h4><p>Connected, glowing nodes visualise &ldquo;every connection becomes a constellation&rdquo; &mdash; literally, across screens and decor.</p></div>
+        </div>
+        <div class="principle">
+          <div class="glyph g-ring"></div>
+          <div><h4>Confident, legible type</h4><p>A warm display serif for headlines, paired with a clean grotesque body &mdash; readable from the stage to the last row of the cafeteria.</p></div>
+        </div>
+      </div>
+      <div class="kv-panel">
+        <p class="kicker" style="justify-content:center;">Palette</p>
+        <div class="kv-lockup"><span class="uni">UNI</span>verse</div>
+        <div class="swatches">
+          <div class="swatch-wrap"><div class="swatch" style="background:#05060b; box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);"></div><span>Void</span></div>
+          <div class="swatch-wrap"><div class="swatch" style="background:#8FE05C"></div><span>Glow</span></div>
+          <div class="swatch-wrap"><div class="swatch" style="background:#1F8020"></div><span>Fidelity</span></div>
+          <div class="swatch-wrap"><div class="swatch" style="background:#f0b94d"></div><span>Starlight</span></div>
+          <div class="swatch-wrap"><div class="swatch" style="background:#f6f1e7"></div><span>Paper</span></div>
+        </div>
+        <div class="type-row" style="margin-top:12px;">
+          <div class="sample italic">Aa</div><div class="meta">Fraunces &mdash; display &amp; storytelling</div>
+        </div>
+        <div class="type-row">
+          <div class="sample" style="font-family:var(--font-body); font-weight:600;">Aa</div>
+          <div class="meta">Work Sans &mdash; body &amp; UI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 8. BUILDING THE UNIVERSE ========== -->
+<section class="slide" id="s-building" data-label="Building the UNIverse">
+  <div class="stage">
+    <p class="act-num">Act II &mdash; Building the UNIverse</p>
+    <p class="kicker">Week One</p>
+    <h2 class="title sm">Before the UNIverse comes alive, we begin<br>with what brings us together &mdash; gratitude.</h2>
+    <div class="chain">
+      <button class="chain-node on" data-goto="s-day1">Gratitude<span class="goto">Day 1</span></button><span class="chain-link"></span>
+      <button class="chain-node" data-goto="s-day2">Light<span class="goto">Day 2</span></button><span class="chain-link"></span>
+      <button class="chain-node" data-goto="s-day3">Star<span class="goto">Day 3</span></button><span class="chain-link"></span>
+      <button class="chain-node" data-goto="s-dedicate">Connection<span class="goto">Feature</span></button><span class="chain-link"></span>
+      <button class="chain-node" data-goto="s-day4">Constellation<span class="goto">Day 4</span></button><span class="chain-link"></span>
+      <button class="chain-node on" data-goto="s-day5">UNIverse<span class="goto">Day 5</span></button>
+      <span class="chain-pulse" aria-hidden="true"></span>
+    </div>
+    <p class="lede">Across five days, we let this thought grow &mdash; from recognising the people who make our world brighter, to discovering the stars around us, building connections and watching them form constellations.</p>
+  </div>
+</section>
+
+<!-- ========== 9. DAY 1 ========== -->
+<section class="slide" id="s-day1" data-label="Day 1">
+  <div class="stage">
+    <p class="act-num">Act II &mdash; Building the UNIverse</p>
+    <div class="day-head">
+      <div class="day-badge">1</div>
+      <div>
+        <p class="kicker" style="margin:0 0 6px 0;">Day 1 of 5</p>
+        <h2 class="title sm" style="margin:0;">It begins with gratitude.</h2>
+      </div>
+    </div>
+    <p class="lede">Before we celebrate, we begin by recognising the people who make a difference in our everyday journeys.</p>
+    <div class="comms">
+      <div class="leader-note">
+        <span class="m-label">Leader Communication</span>
+        <p>The week begins with a short communication from a leader introducing the thought of gratitude and taking a moment to recognise the people around us.</p>
+      </div>
+      <div class="mailer">
+        <span class="m-label">Mailer Communication</span>
+        <p>There are people who make our days a little easier.</p>
+        <p>Our journeys a little better.</p>
+        <p>Our world a little brighter.</p>
+        <p class="gap">Sometimes, all it takes is a moment to recognise them.</p>
+        <p>Today, think of yours.</p>
+        <p class="gap">Something is beginning to shine.</p>
+        <p>UFest 2026. Coming soon.</p>
+        <div class="sig">UFest 2026 &middot; UNIverse</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 10. DAY 2 ========== -->
+<section class="slide" id="s-day2" data-label="Day 2">
+  <div class="stage">
+    <p class="act-num">Act II &mdash; Building the UNIverse</p>
+    <div class="day-head">
+      <div class="day-badge">2</div>
+      <div>
+        <p class="kicker" style="margin:0 0 6px 0;">Day 2 of 5</p>
+        <h2 class="title sm" style="margin:0;">The people who light our world.</h2>
+      </div>
+    </div>
+    <p class="lede">We take gratitude one step further &mdash; from the feeling itself to the people behind it.</p>
+    <div class="comms">
+      <div class="leader-note">
+        <span class="m-label">Leader Communication</span>
+        <p>A leader carries the story forward with a message around the people who leave an impact, create memories and make our individual journeys brighter.</p>
+      </div>
+      <div class="mailer">
+        <span class="m-label">Mailer Communication</span>
+        <p>Some people leave an impact.</p>
+        <p>Some leave a memory.</p>
+        <p>Some simply make the journey brighter.</p>
+        <p class="gap">Together, they are the people who light our world.</p>
+        <p class="gap">One light is beautiful.</p>
+        <p>Imagine what happens when they find each other.</p>
+        <div class="sig">UFest 2026 &middot; UNIverse</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 11. DAY 3 ========== -->
+<section class="slide" id="s-day3" data-label="Day 3">
+  <div class="stage">
+    <p class="act-num">Act II &mdash; Building the UNIverse</p>
+    <div class="day-head">
+      <div class="day-badge">3</div>
+      <div>
+        <p class="kicker" style="margin:0 0 6px 0;">Day 3 of 5</p>
+        <h2 class="title sm" style="margin:0;">When U meets I.</h2>
+      </div>
+    </div>
+    <p class="lede">The stars now begin to find one another. Gratitude moves from something we feel to something we express.</p>
+    <div class="comms">
+      <div class="leader-note">
+        <span class="m-label">Leader Communication</span>
+        <p>A leader introduces the thought that none of our journeys are shaped by us alone &mdash; there is always someone who believed, helped, inspired or simply showed up.</p>
+      </div>
+      <div class="mailer">
+        <span class="m-label">Mailer Communication</span>
+        <p>Every journey begins with U.</p>
+        <p>But no journey is U alone.</p>
+        <p class="gap">There is always an I who believed.</p>
+        <p>An I who helped.</p>
+        <p>An I who inspired.</p>
+        <p>An I who simply showed up.</p>
+        <p class="gap">Somewhere between <span class="uni" style="font-weight:600;">U + I</span>, a connection is made.</p>
+        <div class="sig">UFest 2026 &middot; UNIverse</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 12. DEDICATE A STAR ========== -->
+<section class="slide" id="s-dedicate" data-label="Dedicate a Star">
+  <div class="stage">
+    <p class="act-num">Act II &mdash; Building the UNIverse</p>
+    <p class="kicker gold">The Feature &nbsp;&middot;&nbsp; Live In-App</p>
+    <h2 class="title sm">Dedicate a star to someone who made your world a little brighter.</h2>
+    <span class="starflight" id="starFlight" aria-hidden="true"></span>
+    <span class="ripple" id="starRipple" aria-hidden="true"></span>
+    <div class="split wide-right" style="gap:56px; margin-top:8px;">
+      <div class="phones" style="justify-content:flex-start;">
+        <div>
+          <div class="phone phone-fire" id="starSource" title="Send a star"><img src="assets/img/image1.png" alt="Name a star form with personal message"></div>
+          <p class="phone-cap">Name a star</p>
+        </div>
+        <div>
+          <div class="phone"><img src="assets/img/image2.png" alt="Find your star in the sky"></div>
+          <p class="phone-cap">Find it in the sky</p>
+        </div>
+      </div>
+      <div>
+        <p class="lede" style="font-size:19px;">Employees dedicate a star to someone who has made their journey brighter, leaving behind a personal message of appreciation. As more stars are added, they come together to form a growing constellation of gratitude.</p>
+        <div class="browser-frame sky-bloom" id="starTarget">
+          <div class="bar"><span></span><span></span><span></span></div>
+          <img src="assets/img/image3.png" alt="The growing constellation of dedicated stars">
+        </div>
+        <p class="ref-note">Live product screens from the UNIverse experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 13. DAY 4 ========== -->
+<section class="slide" id="s-day4" data-label="Day 4">
+  <div class="stage">
+    <p class="act-num">Act II &mdash; Building the UNIverse</p>
+    <div class="day-head">
+      <div class="day-badge">4</div>
+      <div>
+        <p class="kicker" style="margin:0 0 6px 0;">Day 4 of 5</p>
+        <h2 class="title sm" style="margin:0;">Our constellation of gratitude.</h2>
+      </div>
+    </div>
+    <p class="lede">What began as individual expressions of gratitude now becomes something everyone can see and experience together.</p>
+    <div class="comms">
+      <div class="leader-note">
+        <span class="m-label">Leader Communication</span>
+        <p>A leader acknowledges the growing participation and invites employees to discover what their individual connections have begun creating.</p>
+      </div>
+      <div class="mailer">
+        <span class="m-label">Mailer Communication</span>
+        <p>One star became another.</p>
+        <p>One thank you became many.</p>
+        <p>One connection found another.</p>
+        <p class="gap">And slowly, a constellation began to appear.</p>
+        <p class="gap" style="font-family:var(--font-body); font-style:normal; font-weight:700; letter-spacing:.1em; text-transform:uppercase; font-size:14px; color:var(--green);">Our Constellation of Gratitude</p>
+        <p class="gap">Every star carries a name.</p>
+        <p>Every connection carries a story.</p>
+        <p>And our constellation is still growing.</p>
+        <div class="sig">Find your star &middot; Explore &middot; Keep adding</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 14. DAY 5 ========== -->
+<section class="slide" id="s-day5" data-label="Day 5">
+  <div class="stage">
+    <p class="act-num">Act II &mdash; Building the UNIverse</p>
+    <div class="day-head">
+      <div class="day-badge">5</div>
+      <div>
+        <p class="kicker" style="margin:0 0 6px 0;">Day 5 of 5</p>
+        <h2 class="title sm" style="margin:0;">Welcome to the UNIverse.</h2>
+      </div>
+    </div>
+    <p class="lede">The week's journey comes together. What began with recognising one person now reveals the collective world created by all of us.</p>
+    <div class="comms">
+      <div class="leader-note">
+        <span class="m-label">Leader Communication</span>
+        <p>A senior leader brings together the story of people, gratitude, connection and belonging, leading into the UFest 2026 reveal.</p>
+      </div>
+      <div class="mailer">
+        <span class="m-label">Mailer / Video Reveal</span>
+        <p>A light became a star.</p>
+        <p>Stars found each other.</p>
+        <p>Connections became constellations.</p>
+        <p class="gap">And together, they revealed the world we create with one another.</p>
+        <p class="gap uni" style="font-style:normal; font-weight:600; font-size:34px;">UNIverse</p>
+        <p>U + I. One Fidelity. One shared world.</p>
+        <div class="sig">And now, it's time to celebrate it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 15. REVEAL ========== -->
+<section class="slide" id="s-reveal" data-label="UFest 2026 Reveal">
+  <div class="stage center">
+    <p class="kicker">The Reveal</p>
+    <h2 class="title lg" style="font-size:104px;">UFEST 2026</h2>
+    <p class="tagline">The UNIverse is coming to you.</p>
+    <div class="chips" style="justify-content:center; margin-top:36px;">
+      <div class="chip"><b>Chennai</b></div>
+      <div class="chip">&rarr;</div>
+      <div class="chip"><b>EGL</b></div>
+      <div class="chip">&rarr;</div>
+      <div class="chip"><b>Manyata</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 16. BUILDING TO LIVING ========== -->
+<section class="slide" id="s-transition" data-label="Building to Living">
+  <div class="stage center">
+    <p class="kicker">From Idea to Experience</p>
+    <h2 class="title" style="font-size:66px;">From building the UNIverse&hellip;<br><span class="uni">to living the UNIverse.</span></h2>
+  </div>
+</section>
+
+<!-- ========== 17. ON THE MOVE ========== -->
+<section class="slide" id="s-on-the-move" data-label="On the Move">
+  <div class="stage">
+    <p class="act-num">Act III &mdash; On the Move</p>
+    <p class="kicker">The Roadshow</p>
+    <h2 class="title">The UNIverse is on the move.</h2>
+    <p class="lede">One UNIverse. Three stops. One celebration that keeps growing &mdash; and at every stop, we pass the celebration forward.</p>
+    <div class="jrow">
+      <div class="jline"></div>
+      <div class="jnodes">
+        <div class="jnode"><div class="jdot"></div><span>Chennai</span></div>
+        <div class="jnode"><div class="jdot"></div><span>EGL</span></div>
+        <div class="jnode"><div class="jdot"></div><span>Manyata</span></div>
+      </div>
+      <span class="orb" id="journeyOrb" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 18. THREE STOPS ========== -->
+<section class="slide" id="s-cities" data-label="Three Stops">
+  <div class="stage">
+    <p class="act-num">Act III &mdash; On the Move</p>
+    <p class="kicker">Chennai &rarr; EGL &rarr; Manyata</p>
+    <h2 class="title sm">Three stops, one shared UNIverse.</h2>
+    <p class="ref-note" style="margin:0 0 14px 0;">Click a stop to watch the celebration passed forward.</p>
+    <div class="city-grid" id="cityGrid" style="height:440px; position:relative;">
+      <span class="orb" id="cityOrb" style="top:50%;" aria-hidden="true"></span>
+      <div class="city-card hit" tabindex="0" role="button" data-city="0">
+        <span class="step">Stop 01</span>
+        <h3>Chennai</h3>
+        <p>The UNIverse comes alive. Chennai becomes the first location to experience the full UFest celebration.</p>
+        <p>Employees collectively record and pass a symbolic star, light or UFest object toward camera.</p>
+        <div class="pass">&ldquo;We had our moment. Now it's yours, Bengaluru.&rdquo;</div>
+      </div>
+      <div class="city-card hit" tabindex="0" role="button" data-city="1">
+        <span class="step">Stop 02</span>
+        <h3>EGL</h3>
+        <p>The UNIverse keeps growing. EGL receives the energy from Chennai and passes it forward again.</p>
+        <div class="pass">&ldquo;EGL signing off. Manyata &mdash; the UNIverse is coming your way.&rdquo;</div>
+      </div>
+      <div class="city-card hit" tabindex="0" role="button" data-city="2">
+        <span class="step">Stop 03</span>
+        <h3>Manyata</h3>
+        <p>One more stop. One bigger UNIverse. Manyata receives everything that has travelled before it and becomes the final physical celebration.</p>
+        <div class="pass">The UNIverse, complete.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 19. THE FINAL DAY ========== -->
+<section class="slide" id="s-final-day" data-label="The Final Day">
+  <div class="stage">
+    <p class="act-num">Act III &mdash; On the Move</p>
+    <p class="kicker gold">The Final Day</p>
+    <h2 class="title">Our UNIverse is complete.</h2>
+    <p class="lede">Three celebrations. Countless moments. Thousands of connections. One shared UNIverse. The day becomes a digital thank-you and collective recap &mdash; content from Chennai, EGL and Manyata comes together.</p>
+    <div class="chips">
+      <div class="chip"><b>3</b>&nbsp; celebrations</div>
+      <div class="chip"><b>&infin;</b>&nbsp; moments</div>
+      <div class="chip"><b>1000s</b>&nbsp; of connections</div>
+      <div class="chip"><b>1</b>&nbsp; shared UNIverse</div>
+    </div>
+    <div class="verse" style="margin-top:36px;">
+      <p>We built it together.</p>
+      <p>We celebrated it together.</p>
+      <p class="pull">Thank you for making it ours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 20. PHYSICAL EXPERIENCE ========== -->
+<section class="slide" id="s-physical-intro" data-label="Physical Experience">
+  <div class="stage center">
+    <p class="kicker">Act IV</p>
+    <h2 class="title" style="font-size:70px;">The Physical Experience</h2>
+    <div class="banner" style="margin-bottom:34px;">8:00 AM &ndash; 8:00 PM &nbsp;<b>&middot;</b>&nbsp; Monday to Friday</div>
+    <div class="hub-grid" style="text-align:left; width:100%;">
+      <button class="hub-block hit" data-goto="s-decor">
+        <div><span class="n">01</span><h4>See the UNIverse</h4><p>Decor, installations, photo experiences and walk-around artists.</p></div>
+        <span class="arrow">&rarr;</span>
+      </button>
+      <button class="hub-block hit" data-goto="s-glitter">
+        <div><span class="n">02</span><h4>Explore the UNIverse</h4><p>Carnival, craft and play, from the glitter bar to the flea.</p></div>
+        <span class="arrow">&rarr;</span>
+      </button>
+      <button class="hub-block hit" data-goto="s-live">
+        <div><span class="n">03</span><h4>The UNIverse Live</h4><p>Two hours of leadership, gratitude and collective sound.</p></div>
+        <span class="arrow">&rarr;</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 21. DECOR ========== -->
+<section class="slide" id="s-decor" data-label="Decor &amp; Installations">
+  <div class="stage">
+    <p class="act-num">Act IV &mdash; The Physical Experience</p>
+    <p class="kicker">01 &mdash; See the UNIverse</p>
+    <h2 class="title sm">Decor &amp; Installations</h2>
+    <p class="lede" style="font-size:19px; margin-bottom:22px;">The campus transforms into a night sky you can walk through &mdash; hanging planets, star-strewn canopies and galaxy light installations set the scene for the week.</p>
+    <div class="gallery" style="grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(2,180px);">
+      <div class="gal-item" style="grid-column:span 2; grid-row:span 2;"><img src="assets/img/image4.png" alt="Decor mood board"><div class="cap">Mood board &middot; Decor</div></div>
+      <div class="gal-item"><img src="assets/img/image6.png" alt="Installation reference"></div>
+      <div class="gal-item"><img src="assets/img/image5.png" alt="Hanging planet installation"></div>
+      <div class="gal-item"><img src="assets/img/image7.png" alt="Installation reference"></div>
+      <div class="gal-item"><img src="assets/img/image8.png" alt="Installation reference"></div>
+    </div>
+    <p class="ref-note">Additional reference: image9 in the asset set &middot; mood board pin.it/3aHd3j6gF</p>
+  </div>
+</section>
+
+<!-- ========== 22. PHOTO EXPERIENCES ========== -->
+<section class="slide" id="s-photo" data-label="Photo Experiences">
+  <div class="stage">
+    <p class="act-num">Act IV &mdash; The Physical Experience</p>
+    <p class="kicker">01 &mdash; See the UNIverse</p>
+    <h2 class="title sm">Photo Experiences</h2>
+    <div class="split" style="gap:40px;">
+      <div>
+        <p class="lede" style="font-size:19px;">Immersive, share-worthy photo moments &mdash; from zero-gravity space-pod sets to infinity-mirror booths &mdash; placed throughout the campus so every visit produces something worth posting.</p>
+        <div class="gal-item" style="height:250px; margin-top:20px;"><img src="assets/img/image9.png" alt="Photo experience set"></div>
+      </div>
+      <div class="row" style="gap:16px;">
+        <div class="gal-item grow" style="height:560px;"><img src="assets/img/image10.png" alt="Space-pod photo experience"><div class="cap">Zero-gravity pod</div></div>
+        <div class="gal-item grow" style="height:560px;"><img src="assets/img/image11.png" alt="Infinity mirror booth"><div class="cap">Infinity booth</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 23. WALK-AROUND ARTISTS ========== -->
+<section class="slide" id="s-artists" data-label="Walk-Around Artists">
+  <div class="stage">
+    <p class="act-num">Act IV &mdash; The Physical Experience</p>
+    <p class="kicker">01 &mdash; See the UNIverse</p>
+    <h2 class="title sm">Walk-around artists &amp; mascots</h2>
+    <p class="lede" style="font-size:19px;">Living, breathing energy across the campus all week &mdash; performers and characters who turn hallways into moments.</p>
+    <div class="talent-grid" style="grid-template-columns:repeat(4,1fr); max-width:1120px; margin-top:26px;">
+      <div class="talent"><img src="assets/img/image12.png" alt="Flow artist"><div class="cap"><span class="role">Walk-around</span>Flow Artist</div></div>
+      <div class="talent"><img src="assets/img/image13.png" alt="Mime artist"><div class="cap"><span class="role">Walk-around</span>Mime Artists</div></div>
+      <div class="talent"><img src="assets/img/image14.png" alt="Astronaut mascot"><div class="cap"><span class="role">Mascot</span>Astronaut</div></div>
+      <div class="talent"><img src="assets/img/image15.png" alt="Unicyclist"><div class="cap"><span class="role">Walk-around</span>Unicyclist</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 24. LIVING CONSTELLATION + STAR OF THE UNIVERSE ========== -->
+<section class="slide" id="s-constellation" data-label="Living Constellation">
+  <div class="stage">
+    <p class="act-num">Act IV &mdash; The Physical Experience</p>
+    <p class="kicker">01 &mdash; See the UNIverse</p>
+    <h2 class="title sm">Where the digital comes to life.</h2>
+    <div class="split" style="gap:44px;">
+      <div>
+        <div class="gal-item" style="height:340px;"><img src="assets/img/image3.png" alt="Living Constellation display"></div>
+        <h4 style="font-family:var(--font-body); font-weight:700; color:#fff; font-size:22px; margin:20px 0 8px 0;">Living Constellation</h4>
+        <p class="small" style="font-size:17px;">The digital stars created during Week 1 appear physically and digitally at the event &mdash; the constellation everyone built, now standing in the room with them.</p>
+      </div>
+      <div>
+        <div class="gal-item" style="height:340px;"><img src="assets/img/image16.png" alt="Star of the UNIverse digital caricature"></div>
+        <h4 style="font-family:var(--font-body); font-weight:700; color:#fff; font-size:22px; margin:20px 0 8px 0;">Star of the UNIverse</h4>
+        <p class="small" style="font-size:17px;">A digital caricature station &mdash; an individual portrait experience that makes every employee the hero of their own frame.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 25. INFINITE UNIVERSE + GRATITUDE SKY ========== -->
+<section class="slide" id="s-infinite" data-label="Infinite UNIverse">
+  <div class="stage">
+    <p class="act-num">Act IV &mdash; The Physical Experience</p>
+    <p class="kicker">01 &mdash; See the UNIverse</p>
+    <h2 class="title sm">Installations you stand inside.</h2>
+    <div class="split" style="gap:44px;">
+      <div>
+        <div class="gal-item" style="height:340px;"><img src="assets/img/image17.png" alt="Infinite UNIverse mirror installation"></div>
+        <h4 style="font-family:var(--font-body); font-weight:700; color:#fff; font-size:22px; margin:20px 0 8px 0;">Infinite UNIverse</h4>
+        <p class="small" style="font-size:17px;">A mirror and infinity installation that multiplies every reflection into a galaxy of its own.</p>
+      </div>
+      <div>
+        <div class="gal-item" style="height:340px;"><img src="assets/img/image18.png" alt="Gratitude Sky suspended installation"></div>
+        <h4 style="font-family:var(--font-body); font-weight:700; color:#fff; font-size:22px; margin:20px 0 8px 0;">Gratitude Sky</h4>
+        <p class="small" style="font-size:17px;">Employee messages become part of a suspended, or digital, installation overhead &mdash; gratitude you walk beneath.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 26. COSMIC GLITTER BAR ========== -->
+<section class="slide" id="s-glitter" data-label="Cosmic Glitter Bar">
+  <div class="stage">
+    <p class="act-num">Act IV &mdash; The Physical Experience</p>
+    <p class="kicker">02 &mdash; Explore the UNIverse</p>
+    <h2 class="title sm">Cosmic Glitter Bar</h2>
+    <div class="feature" style="gap:48px;">
+      <div>
+        <span class="fk">Engagements &middot; Carnival &middot; Play</span>
+        <p class="lede" style="font-size:19px;">Glitter, face gems, metallic elements and temporary tattoos &mdash; a styling station that turns everyone into a piece of the night sky before they even reach the stage.</p>
+        <div class="chips">
+          <div class="chip">Face gems</div>
+          <div class="chip">Metallics</div>
+          <div class="chip">Temporary tattoos</div>
+        </div>
+      </div>
+      <div class="row" style="gap:16px;">
+        <div class="gal-item grow" style="height:520px;"><img src="assets/img/image19.png" alt="Cosmic glitter makeup"></div>
+        <div class="gal-item grow" style="height:520px;"><img src="assets/img/image20.png" alt="Cosmic glitter styling"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 27. CHARMS + STAR SIGNS ========== -->
+<section class="slide" id="s-charms" data-label="Charms &amp; Star Signs">
+  <div class="stage">
+    <p class="act-num">Act IV &mdash; The Physical Experience</p>
+    <p class="kicker">02 &mdash; Explore the UNIverse</p>
+    <h2 class="title sm">Make something. Read the stars.</h2>
+    <div class="split" style="gap:44px;">
+      <div>
+        <div class="gal-item" style="height:360px;"><img src="assets/img/image21.png" alt="Charm making station"></div>
+        <h4 style="font-family:var(--font-body); font-weight:700; color:#fff; font-size:22px; margin:20px 0 8px 0;">Charm Your UNIverse</h4>
+        <p class="small" style="font-size:17px;">Employees create personalised charms representing themselves or their people &mdash; something small enough to carry, personal enough to keep.</p>
+      </div>
+      <div>
+        <div class="gal-item" style="height:360px;"><img src="assets/img/image22.png" alt="Star signs cosmic predictions setup"></div>
+        <h4 style="font-family:var(--font-body); font-weight:700; color:#fff; font-size:22px; margin:20px 0 8px 0;">Star Signs / Cosmic Predictions</h4>
+        <p class="small" style="font-size:17px;">A playful astrology-inspired interaction. <span style="color:var(--mist-dim);">Set-up inspiration reference.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 28. THE LIVING UNIVERSE ========== -->
+<section class="slide" id="s-living-canvas" data-label="The Living UNIverse">
+  <div class="stage">
+    <p class="act-num">Act IV &mdash; The Physical Experience</p>
+    <p class="kicker">02 &mdash; Explore the UNIverse</p>
+    <h2 class="title sm">The Living UNIverse</h2>
+    <div class="feature">
+      <div>
+        <span class="fk">Paint it. Add to it. Watch it grow.</span>
+        <p class="lede" style="font-size:19px;">A large canvas begins with a few stars and constellation lines. Throughout the week, employees paint, doodle, stamp or add their own creative touch.</p>
+        <p class="lede" style="font-size:19px;">By the end, hundreds of individual contributions come together to create one collective UNIverse.</p>
+      </div>
+      <img src="assets/img/image23.png" alt="Employees adding to the collaborative constellation canvas">
+    </div>
+  </div>
+</section>
+
+<!-- ========== 29. PAINT YOUR STAR ========== -->
+<section class="slide" id="s-paint-star" data-label="Paint Your Star">
+  <div class="stage">
+    <p class="act-num">Act IV &mdash; The Physical Experience</p>
+    <p class="kicker">02 &mdash; Explore the UNIverse</p>
+    <h2 class="title sm">Paint Your Star</h2>
+    <div class="feature">
+      <img src="assets/img/image24.png" alt="Paint your star installation in the office">
+      <div>
+        <span class="fk">Every star is different. Together, they make our UNIverse.</span>
+        <p class="lede" style="font-size:19px;">Employees choose a blank star and paint it in their own style &mdash; colours, patterns, doodles or illustrations.</p>
+        <p class="lede" style="font-size:19px;">By Day 5, hundreds of unique stars come together to create one vibrant UNIverse.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 30. FLOW WORKSHOP ========== -->
+<section class="slide" id="s-flow" data-label="Flow Workshop">
+  <div class="stage">
+    <p class="act-num">Act IV &mdash; The Physical Experience</p>
+    <p class="kicker">02 &mdash; Explore the UNIverse</p>
+    <h2 class="title sm">Flow Workshop</h2>
+    <div class="feature">
+      <div>
+        <span class="fk">Find your rhythm. Find your flow.</span>
+        <p class="lede" style="font-size:19px;">Step away from the everyday and into a playful movement workshop led by skilled flow artists. Employees get hands-on with hula hoops, silk fans, poi and other flow props, learning simple techniques and discovering their own rhythm.</p>
+        <p class="lede" style="font-size:19px;">A fun, low-pressure experience built around movement, creativity and connection.</p>
+        <p class="italic uni" style="font-size:24px; margin-top:10px;">Different moves. Different styles. One shared flow.</p>
+      </div>
+      <img src="assets/img/image25.png" alt="Flow artist leading a movement workshop">
+    </div>
+  </div>
+</section>
+
+<!-- ========== 31. THE FLEA ========== -->
+<section class="slide" id="s-flea" data-label="UNIverse Flea">
+  <div class="stage">
+    <p class="act-num">Act IV &mdash; The Physical Experience</p>
+    <p class="kicker">Main Celebration Day</p>
+    <h2 class="title sm">The UNIverse Flea</h2>
+    <div class="feature">
+      <div>
+        <span class="fk">Create &middot; Discover &middot; Share &middot; Gift</span>
+        <p class="lede" style="font-size:19px;">A curated marketplace on the main celebration day &mdash; makers, finds and gifts, so the celebration travels home with everyone who came.</p>
+        <div class="banner">11:00 AM &ndash; 6:00 PM &nbsp;<b>&middot;</b>&nbsp; Main Celebration Day</div>
+      </div>
+      <img src="assets/img/image26.png" alt="The UNIverse Flea marketplace">
+    </div>
+  </div>
+</section>
+
+<!-- ========== 32. UNIVERSE LIVE ========== -->
+<section class="slide" id="s-live" data-label="UNIverse Live">
+  <div class="stage">
+    <p class="act-num">Act V &mdash; The Live Show</p>
+    <div class="split" style="gap:64px; align-items:start;">
+      <div>
+        <p class="kicker gold">The UNIverse Live</p>
+        <h2 class="title sm">Leadership &middot; Gratitude &middot; Entertainment</h2>
+        <p class="lede" style="font-size:19px;">The whole campus converges on the cafeteria. Two hours that move from a flash mob, through leadership and employee gratitude, into a full collective jam.</p>
+        <div class="banner">3:00 PM &ndash; 5:00 PM &nbsp;<b>&middot;</b>&nbsp; Main Celebration Day</div>
+      </div>
+      <div class="timeline">
+        <div class="t-row"><div class="t-time">3:00</div><div class="t-body"><h4>Stars assemble</h4><p>Everyone gathers in the cafeteria.</p></div></div>
+        <div class="t-row peak"><div class="t-time">3:05</div><div class="t-body"><h4>Flash Mob by Jam Crew</h4><p>Building the energy.</p></div></div>
+        <div class="t-row"><div class="t-time">3:10</div><div class="t-body"><h4>Leadership Welcome</h4></div></div>
+        <div class="t-row"><div class="t-time">3:20</div><div class="t-body"><h4>Leadership Rapid Fire</h4></div></div>
+        <div class="t-row"><div class="t-time">3:30</div><div class="t-body"><h4>Collective Workshop &amp; Performance</h4></div></div>
+        <div class="t-row"><div class="t-time">4:00</div><div class="t-body"><h4>Internal Dance</h4></div></div>
+        <div class="t-row"><div class="t-time">4:10</div><div class="t-body"><h4>Employee Gratitude Journey &amp; Closing Remarks</h4></div></div>
+        <div class="t-row"><div class="t-time">4:30</div><div class="t-body"><h4>Internal Band</h4></div></div>
+        <div class="t-row peak"><div class="t-time">5:00</div><div class="t-body"><h4>DJ &middot; Silent Disco &middot; Sound of U &amp; I &middot; Soul Jam</h4><p>The night closes with the whole UNIverse in motion.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 33. THE LINEUP ========== -->
+<section class="slide" id="s-lineup" data-label="The Lineup">
+  <div class="stage">
+    <p class="act-num">Act V &mdash; The Live Show</p>
+    <p class="kicker gold">The Lineup</p>
+    <h2 class="title sm">DJs, disco &amp; the sound of the night.</h2>
+    <div class="talent-grid" style="margin-top:26px;">
+      <div class="talent"><img src="assets/img/image27.png" alt="Flash mob by Jam Crew"><div class="cap"><span class="role">Opener</span>Jam Crew</div></div>
+      <div class="talent"><img src="assets/img/image28.png" alt="Silent disco"><div class="cap"><span class="role">Silent Disco</span>Silent DJ</div></div>
+      <div class="talent"><img src="assets/img/image29.png" alt="DJ Vasishth"><div class="cap"><span class="role">DJ</span>Vasishth</div></div>
+      <div class="talent"><img src="assets/img/image30.png" alt="DJ Sharath"><div class="cap"><span class="role">DJ</span>Sharath</div></div>
+      <div class="talent"><img src="assets/img/image31.png" alt="DJ Bobby"><div class="cap"><span class="role">DJ</span>Bobby</div></div>
+      <div class="talent"><img src="assets/img/image32.png" alt="Percussionist"><div class="cap"><span class="role">Live</span>Percussionist</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 34. SOUND OF U AND I ========== -->
+<section class="slide" id="s-sound" data-label="Sound of U &amp; I">
+  <div class="stage">
+    <p class="act-num">Act V &mdash; The Live Show</p>
+    <div class="feature">
+      <div>
+        <p class="kicker">The Sound of U &amp; I</p>
+        <h2 class="title sm">Every note adds to the sound of our UNIverse.</h2>
+        <p class="lede" style="font-size:19px;">As the celebration builds, everyone becomes part of the music. Equipped with colourful Boomwhackers, guests join a guided musical experience where each person contributes a note, beat or rhythm to create one collective performance.</p>
+        <p class="lede" style="font-size:19px;">A playful celebration of connection, collaboration and the energy we create when we come together.</p>
+      </div>
+      <img src="assets/img/image33.png" alt="Fidelity-branded Boomwhackers">
+    </div>
+  </div>
+</section>
+
+<!-- ========== 35. SOUL JAM ========== -->
+<section class="slide" id="s-souljam" data-label="Soul Jam">
+  <div class="stage">
+    <p class="act-num">Act V &mdash; The Live Show</p>
+    <p class="kicker gold">The Close of the Night</p>
+    <h2 class="title sm">Soul Jam</h2>
+    <div class="gal-item" style="height:520px; border-radius:24px;">
+      <img src="assets/img/image34.png" alt="Soul Jam performance">
+      <div class="cap" style="font-size:16px; padding:22px 24px 20px;">Soul Jam &middot; the final set</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 36. MANIFESTO ========== -->
+<section class="slide manifesto" id="s-manifesto" data-label="UNIverse Complete">
+  <div class="stage center">
+    <p class="kicker">And Our UNIverse Is Complete</p>
+    <div>
+      <p class="line">What began with one thought of gratitude</p>
+      <p class="line">grew through every star, every connection and every celebration.</p>
+      <p class="line">Across cities, across moments, across U + I &mdash;</p>
+      <p class="line pull">we came together to create one shared UNIverse.</p>
+      <p class="line italic gold">Built by U. Made brighter by I. Celebrated by all of us.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 37. THANK YOU ========== -->
+<section class="slide" id="s-thanks" data-label="Thank You">
+  <div class="stage center">
+    <svg class="mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="24" cy="24" r="22" stroke="#8FE05C" stroke-width="1.4" opacity=".5"/>
+      <circle cx="24" cy="10" r="2.6" fill="#F0B94D"/>
+      <circle cx="36" cy="24" r="1.7" fill="#8FE05C"/>
+      <circle cx="24" cy="38" r="1.7" fill="#8FE05C"/>
+      <circle cx="12" cy="24" r="1.7" fill="#8FE05C"/>
+      <circle cx="24" cy="24" r="3.2" fill="#fff"/>
+    </svg>
+    <h1 class="title lg">Thank You</h1>
+    <p class="tagline">It takes U and I to make the UNIverse.</p>
+    <p class="sub">Fidelity UFest 2026 &nbsp;&mdash;&nbsp; UNIverse</p>
+  </div>
+</section>
+
+</div><!-- /#deck -->
+
+<button class="navbtn" id="prev" aria-label="Previous slide"><i></i></button>
+<button class="navbtn" id="next" aria-label="Next slide"><i></i></button>
+<div id="rail"><div id="dots"></div><div id="counter"></div></div>
+<div id="hint"><span>Scroll or use arrow keys</span><span class="arr"></span></div>
+
+<script>
+(function(){
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(deck.querySelectorAll('.slide'));
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- scale the 1600x900 stage to fit ---------- */
+  /* width of one slide; deck.clientWidth is authoritative and never 0 once laid out */
+  function slideW(){ return deck.clientWidth || document.documentElement.clientWidth || window.innerWidth; }
+
+  function fit(){
+    var el = document.documentElement;
+    var w = window.innerWidth  || el.clientWidth;
+    var h = window.innerHeight || el.clientHeight;
+    /* a hidden or backgrounded tab can report 0 here; never collapse the stage to nothing */
+    if (!w || !h) return;
+    var s = Math.min(w/1600, h/900);
+    /* setProperty needs a string: passing a raw Number yields 0 in Chrome */
+    el.style.setProperty('--scale', String(s));
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('pageshow', fit);
+  document.addEventListener('visibilitychange', fit);
+  /* fires when the box is actually laid out, including a hidden tab becoming visible */
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(document.documentElement);
+  fit();
+
+  /* ---------- starfield: 3 parallax depth layers + comets ----------
+     One rAF loop for the whole deck. No second loop anywhere. */
+  var fireComet;
+  (function(){
+    var canvas = document.getElementById('starfield');
+    var ctx = canvas.getContext('2d');
+    var stars = [], comets = [], W, H;
+    /* depth 0 = far/slow, 2 = near/fast */
+    var DEPTH = [0.06, 0.16, 0.34];
+
+    function resize(){
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      var count = Math.floor((W*H)/9000);
+      stars = [];
+      for (var i=0;i<count;i++){
+        var depth = i % 3;
+        stars.push({
+          x: Math.random()*W, y: Math.random()*H,
+          r: (Math.random()*1.3+0.3) * (0.6 + depth*0.32),
+          phase: Math.random()*Math.PI*2,
+          speed: 0.4+Math.random()*0.8,
+          depth: depth,
+          hue: Math.random()<0.12 ? 'green' : (Math.random()<0.12 ? 'gold' : 'white')
+        });
+      }
+    }
+    function colorFor(hue, a){
+      if (hue==='gold') return 'rgba(240,185,77,'+a+')';
+      if (hue==='green') return 'rgba(143,224,92,'+a+')';
+      return 'rgba(255,255,255,'+a+')';
+    }
+
+    /* wrap a coordinate into [0,W) so parallax scrolls endlessly */
+    function wrap(v, max){ v = v % max; return v < 0 ? v + max : v; }
+
+    fireComet = function(dir){
+      if (reduced) return;
+      comets.push({
+        x: dir > 0 ? -80 : W + 80,
+        y: H * (0.12 + Math.random()*0.5),
+        vx: dir > 0 ? (13 + Math.random()*7) : -(13 + Math.random()*7),
+        vy: (Math.random()*2.2 - 0.6),
+        life: 1
+      });
+      if (comets.length > 4) comets.shift();
+    };
+
+    function frame(t){
+      ctx.clearRect(0,0,W,H);
+      var px = deck ? deck.scrollLeft : 0;
+
+      /* constellation links ride the mid layer */
+      ctx.strokeStyle = 'rgba(143,224,92,0.09)';
+      ctx.lineWidth = 1;
+      for (var i=0;i<stars.length;i+=37){
+        var a = stars[i], b = stars[(i+13)%stars.length];
+        var ax = wrap(a.x - px*DEPTH[a.depth], W), bx = wrap(b.x - px*DEPTH[b.depth], W);
+        var dx = ax-bx, dy = a.y-b.y;
+        /* skip links that wrapped around the edge, they would streak across screen */
+        if (Math.abs(dx) < 220 && Math.sqrt(dx*dx+dy*dy) < 220){
+          ctx.beginPath(); ctx.moveTo(ax,a.y); ctx.lineTo(bx,b.y); ctx.stroke();
+        }
+      }
+
+      for (var j=0;j<stars.length;j++){
+        var s = stars[j];
+        var tw = reduced ? 0.75 : (0.5 + 0.5*Math.sin(t*0.001*s.speed + s.phase));
+        ctx.beginPath();
+        ctx.fillStyle = colorFor(s.hue, (0.18 + s.depth*0.06) + tw*0.62);
+        ctx.arc(wrap(s.x - px*DEPTH[s.depth], W), s.y, s.r, 0, Math.PI*2);
+        ctx.fill();
+      }
+
+      for (var c=comets.length-1;c>=0;c--){
+        var m = comets[c];
+        m.x += m.vx; m.y += m.vy; m.life -= 0.012;
+        if (m.life <= 0 || m.x < -160 || m.x > W+160){ comets.splice(c,1); continue; }
+        var tail = 120;
+        var g = ctx.createLinearGradient(m.x, m.y, m.x - Math.sign(m.vx)*tail, m.y - m.vy*8);
+        g.addColorStop(0, 'rgba(255,255,255,'+(0.85*m.life).toFixed(3)+')');
+        g.addColorStop(0.35, 'rgba(143,224,92,'+(0.45*m.life).toFixed(3)+')');
+        g.addColorStop(1, 'rgba(143,224,92,0)');
+        ctx.strokeStyle = g; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(m.x, m.y);
+        ctx.lineTo(m.x - Math.sign(m.vx)*tail, m.y - m.vy*8); ctx.stroke();
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(255,255,255,'+(0.9*m.life).toFixed(3)+')';
+        ctx.arc(m.x, m.y, 2.1, 0, Math.PI*2); ctx.fill();
+      }
+
+      if (!reduced) requestAnimationFrame(frame);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    if (reduced) frame(0); else requestAnimationFrame(frame);
+  })();
+
+  /* ---------- chrome ---------- */
+  var dotsEl = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var hint = document.getElementById('hint');
+  var current = 0;
+
+  var dots = slides.map(function(s, i){
+    var d = document.createElement('div');
+    d.className = 'dot';
+    d.title = s.getAttribute('data-label') || ('Slide ' + (i+1));
+    d.addEventListener('click', function(){ go(i); });
+    dotsEl.appendChild(d);
+    return d;
+  });
+
+  function paint(){
+    dots.forEach(function(d,i){ d.classList.toggle('active', i===current); });
+    counter.innerHTML = '<b>' + (current+1) + '</b> / ' + slides.length;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+    hint.style.opacity = current === 0 ? '1' : '0';
+  }
+
+  function go(i){
+    var next = Math.max(0, Math.min(slides.length-1, i));
+    if (next !== current && fireComet) fireComet(next > current ? 1 : -1);
+    current = next;
+    deck.scrollTo({ left: current * slideW(), behavior: reduced ? 'auto' : 'smooth' });
+    paint();
+  }
+
+  prevBtn.addEventListener('click', function(){ go(current-1); });
+  nextBtn.addEventListener('click', function(){ go(current+1); });
+
+  /* keep index in sync with native scroll (touch / trackpad swipe) */
+  var scrollTick;
+  deck.addEventListener('scroll', function(){
+    clearTimeout(scrollTick);
+    scrollTick = setTimeout(function(){
+      var i = Math.round(deck.scrollLeft / slideW());
+      if (i !== current){ current = i; paint(); }
+    }, 90);
+  }, {passive:true});
+
+  /* keyboard */
+  document.addEventListener('keydown', function(e){
+    var k = e.key;
+    if (k==='ArrowRight' || k==='PageDown' || (k===' ' && !e.shiftKey)){ e.preventDefault(); go(current+1); }
+    else if (k==='ArrowLeft' || k==='PageUp' || (k===' ' && e.shiftKey)){ e.preventDefault(); go(current-1); }
+    else if (k==='Home'){ e.preventDefault(); go(0); }
+    else if (k==='End'){ e.preventDefault(); go(slides.length-1); }
+  });
+
+  /* wheel: vertical wheel drives horizontal advance, one slide per gesture */
+  var wheelLock = false;
+  deck.addEventListener('wheel', function(e){
+    var d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (Math.abs(d) < 8) return;
+    e.preventDefault();
+    if (wheelLock) return;
+    wheelLock = true;
+    go(current + (d > 0 ? 1 : -1));
+    setTimeout(function(){ wheelLock = false; }, 520);
+  }, {passive:false});
+
+  /* ---------- animation lifecycle ----------
+     .in   = content revealed
+     .live = signature moment playing
+     Both are removed on exit so a moment REPLAYS when you come back. */
+  var lineTimers = [];
+  function clearLineTimers(){ lineTimers.forEach(clearTimeout); lineTimers = []; }
+
+  function activate(slide){
+    slide.classList.add('in', 'live');
+    var lines = slide.querySelectorAll('.manifesto .line');
+    lines.forEach(function(l, i){
+      lineTimers.push(setTimeout(function(){ l.classList.add('lit'); }, 260 + i*220));
+    });
+  }
+
+  function deactivate(slide){
+    slide.classList.remove('in', 'live');
+    slide.querySelectorAll('.manifesto .line').forEach(function(l){ l.classList.remove('lit'); });
+    slide.querySelectorAll('.city-card.lit').forEach(function(c){ c.classList.remove('lit'); });
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) activate(en.target);
+      else { clearLineTimers(); deactivate(en.target); }
+    });
+  }, { root: deck, threshold: 0.55 });
+  slides.forEach(function(s){ io.observe(s); });
+  activate(slides[0]);
+
+  /* replay the current slide's moment: press R, or call replay() */
+  function replay(){
+    var s = slides[current];
+    if (!s) return;
+    deactivate(s);
+    /* force reflow so removing and re-adding the class restarts CSS animations */
+    void s.offsetWidth;
+    activate(s);
+  }
+  document.addEventListener('keydown', function(e){
+    if ((e.key === 'r' || e.key === 'R') && !e.metaKey && !e.ctrlKey && !e.altKey){
+      var tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      replay();
+    }
+  });
+
+  /* ---------- click to navigate (resolve by element id, never by index) ---------- */
+  document.querySelectorAll('[data-goto]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var target = document.getElementById(el.getAttribute('data-goto'));
+      if (!target) return;
+      var idx = slides.indexOf(target);
+      if (idx > -1) go(idx);
+    });
+  });
+
+  /* ---------- A. cover wordmark assembly ---------- */
+  (function(){
+    var word = document.getElementById('coverWord');
+    var field = document.getElementById('sparkField');
+    if (!word) return;
+    var text = word.getAttribute('data-word') || word.textContent;
+    /* deterministic pseudo-random so the assembly looks identical every run */
+    var seed = 7;
+    function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+
+    word.textContent = '';
+    text.split('').forEach(function(ch, i){
+      var s = document.createElement('span');
+      s.className = 'ltr' + (i < 3 ? ' key' : '');
+      s.textContent = ch;
+      s.style.setProperty('--dx', Math.round((rnd()-0.5)*900) + 'px');
+      s.style.setProperty('--dy', Math.round((rnd()-0.5)*620) + 'px');
+      s.style.setProperty('--rot', Math.round((rnd()-0.5)*150) + 'deg');
+      s.style.setProperty('--sc', (0.35 + rnd()*0.5).toFixed(2));
+      s.style.setProperty('--d', (0.14 + i*0.075).toFixed(2) + 's');
+      word.appendChild(s);
+    });
+
+    if (field){
+      for (var i=0;i<26;i++){
+        var p = document.createElement('span');
+        p.className = 'spark';
+        p.style.left = (28 + rnd()*44) + '%';
+        p.style.top  = (30 + rnd()*36) + '%';
+        p.style.setProperty('--sx', Math.round((rnd()-0.5)*1100) + 'px');
+        p.style.setProperty('--sy', Math.round((rnd()-0.5)*760) + 'px');
+        p.style.setProperty('--sd', (rnd()*0.8).toFixed(2) + 's');
+        field.appendChild(p);
+      }
+    }
+  })();
+
+  /* ---------- B. story chain: stagger the draw ---------- */
+  (function(){
+    var chain = document.querySelector('#s-building .chain');
+    if (!chain) return;
+    var nodes = chain.querySelectorAll('.chain-node');
+    var links = chain.querySelectorAll('.chain-link');
+    nodes.forEach(function(n, i){ n.style.setProperty('--d', (0.15 + i*0.34).toFixed(2) + 's'); });
+    links.forEach(function(l, i){ l.style.setProperty('--d', (0.32 + i*0.34).toFixed(2) + 's'); });
+    /* pulse travels the measured width of the chain; recomputed on resize */
+    var pulse = chain.querySelector('.chain-pulse');
+    function sizePulse(){
+      if (!pulse) return;
+      var last = nodes[nodes.length-1];
+      if (!last) return;
+      /* offsetLeft is layout px inside the un-scaled 1600x900 stage, so the
+         stage's scale transform does not distort it */
+      pulse.style.setProperty('--travel', (last.offsetLeft + last.offsetWidth - 14) + 'px');
+    }
+    sizePulse();
+    window.addEventListener('resize', sizePulse);
+  })();
+
+  /* ---------- C. roadshow light hand-off ---------- */
+  (function(){
+    var jrow = document.querySelector('#s-on-the-move .jrow');
+    if (jrow){
+      var dots2 = jrow.querySelectorAll('.jdot');
+      dots2.forEach(function(d, i){ d.style.setProperty('--d', (0.5 + i*0.55).toFixed(2) + 's'); });
+      var orb = document.getElementById('journeyOrb');
+      var nodesJ = jrow.querySelectorAll('.jnode');
+      function sizeOrb(){
+        if (!orb || nodesJ.length < 3) return;
+        var x0 = nodesJ[0].offsetLeft + nodesJ[0].offsetWidth/2;
+        var x1 = nodesJ[1].offsetLeft + nodesJ[1].offsetWidth/2;
+        var x2 = nodesJ[2].offsetLeft + nodesJ[2].offsetWidth/2;
+        orb.style.left = (x0 + jrow.querySelector('.jnodes').offsetLeft) + 'px';
+        orb.style.setProperty('--leg1', (x1 - x0) + 'px');
+        orb.style.setProperty('--leg2', (x2 - x0) + 'px');
+      }
+      sizeOrb();
+      window.addEventListener('resize', sizeOrb);
+    }
+
+    /* city cards: click re-fires the hand-off to that stop */
+    var grid = document.getElementById('cityGrid');
+    var cityOrb = document.getElementById('cityOrb');
+    if (grid && cityOrb){
+      var cards = grid.querySelectorAll('.city-card');
+      cards.forEach(function(c, i){ c.style.setProperty('--d', (0.12 + i*0.16).toFixed(2) + 's'); });
+      function centreOf(i){
+        var c = cards[i];
+        return c ? c.offsetLeft + c.offsetWidth/2 : 0;
+      }
+      function sizeCityOrb(){
+        cityOrb.style.left = centreOf(0) + 'px';
+        cityOrb.style.setProperty('--leg1', (centreOf(1) - centreOf(0)) + 'px');
+        cityOrb.style.setProperty('--leg2', (centreOf(2) - centreOf(0)) + 'px');
+      }
+      sizeCityOrb();
+      window.addEventListener('resize', sizeCityOrb);
+
+      function handOff(upto){
+        cards.forEach(function(c){ c.classList.remove('lit'); });
+        cityOrb.classList.remove('fire');
+        void cityOrb.offsetWidth;
+        cityOrb.style.setProperty('--leg2', (centreOf(upto) - centreOf(0)) + 'px');
+        cityOrb.style.setProperty('--leg1', (centreOf(Math.max(1, Math.ceil(upto/2))) - centreOf(0)) + 'px');
+        cityOrb.classList.add('fire');
+        cards[upto].classList.add('lit');
+      }
+      cards.forEach(function(c, i){
+        c.addEventListener('click', function(){ handOff(i); });
+        c.addEventListener('keydown', function(e){
+          if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); handOff(i); }
+        });
+      });
+    }
+  })();
+
+  /* ---------- D. dedicate a star flight ---------- */
+  (function(){
+    var slide = document.getElementById('s-dedicate');
+    var star = document.getElementById('starFlight');
+    var ripple = document.getElementById('starRipple');
+    var src = document.getElementById('starSource');
+    var tgt = document.getElementById('starTarget');
+    if (!slide || !star || !src || !tgt) return;
+    var stage = slide.querySelector('.stage');
+
+    function place(){
+      /* offsetLeft/Top are un-scaled layout coords inside the stage */
+      function off(el){
+        var x = 0, y = 0, n = el;
+        while (n && n !== stage){ x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+        return {x:x, y:y, w:el.offsetWidth, h:el.offsetHeight};
+      }
+      var a = off(src), b = off(tgt);
+      var x0 = a.x + a.w/2, y0 = a.y + 60;
+      var x1 = b.x + b.w/2, y1 = b.y + b.h/2;
+      [star, ripple].forEach(function(el){
+        el.style.setProperty('--x0', x0 + 'px');
+        el.style.setProperty('--y0', y0 + 'px');
+        el.style.setProperty('--x1', x1 + 'px');
+        el.style.setProperty('--y1', y1 + 'px');
+        el.style.setProperty('--xm', ((x0 + x1)/2) + 'px');
+        el.style.setProperty('--ym', (Math.min(y0, y1) - 130) + 'px');
+      });
+    }
+    place();
+    window.addEventListener('resize', place);
+
+    function fire(){
+      place();
+      [star, ripple].forEach(function(el){
+        el.classList.remove('fire');
+        void el.offsetWidth;
+        el.classList.add('fire');
+      });
+    }
+    src.addEventListener('click', fire);
+  })();
+
+  /* jump without animating: CSS scroll-behavior:smooth would otherwise
+     animate even a direct scrollLeft assignment */
+  function jump(i){ deck.scrollTo({ left: i * slideW(), behavior: 'instant' }); }
+
+  /* deep link */
+  if (location.hash){
+    var target = document.getElementById(location.hash.slice(1));
+    if (target){
+      var idx = slides.indexOf(target);
+      if (idx > -1){ current = idx; jump(idx); }
+    }
+  }
+
+  window.addEventListener('resize', function(){ jump(current); });
+  paint();
+})();
+</script>
