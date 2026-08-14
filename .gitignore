@@ -9,3 +9,11 @@ desktop.ini
 .idea/
 *.swp
 *~
+
+# Cloudflare deployment tooling (this repo targets GitHub Pages, not Workers)
+node_modules/
+.wrangler/
+wrangler.toml
+workers-site/
+package.json
+package-lock.json
